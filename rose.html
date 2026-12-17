@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUASO - Sokoine University of Agriculture Students' Organization</title>
+  <style>
+    /* Rangi Rasmi za SUA: Kijani Kibichi (#0b5d2a) na Dhahabu (#eab308) */
+    :root {
+      --sua-green: #0b5d2a;
+      --sua-dark: #063b1a;
+      --sua-gold: #eab308;
+      --bg-light: #f4f7f5;
+      --text-dark: #1f2937;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth; /* Inafanya menyu iteleze taratibu kwenye ukurasa mmoja */
+    }
+
+    body {
+      color: var(--text-dark);
+      background-color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION MENU */
+    header {
+      background-color: var(--sua-green);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--sua-gold);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #ffffff;
+      font-size: 0.9rem;
+      display: block;
+      font-weight: normal;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      padding: 6px 10px;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--sua-gold);
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* HOME SECTION (HERO WITH REAL SUA IMAGE) */
+    #home {
+      height: 90vh;
+      background: linear-gradient(rgba(6, 59, 26, 0.72), rgba(6, 59, 26, 0.78)),
+                  url('https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQ9F_gcG-jg9QrwsAnf30K4-lWF4FVGUCjWQg_1z_Scci9VB7lLuPDKxoCtI_KAiaJcRtPBgRm9Ie95MYU') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    #home h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      color: var(--sua-gold);
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    #home p {
+      font-size: 1.2rem;
+      max-width: 750px;
+      margin-bottom: 25px;
+    }
+
+    .btn-primary {
+      background-color: var(--sua-gold);
+      color: var(--sua-dark);
+      padding: 12px 28px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: background 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-primary:hover {
+      background-color: #ca8a04;
+      color: white;
+    }
+
+    /* GENERAL SECTION STYLING */
+    section {
+      padding: 75px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .bg-alt {
+      background-color: var(--bg-light);
+      max-width: 100%;
+    }
+
+    .bg-alt-inner {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2.section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: var(--sua-green);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #4b5563;
+      margin-bottom: 45px;
+    }
+
+    /* ABOUT SECTION */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .about-grid img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .about-text h3 {
+      color: var(--sua-green);
+      margin-bottom: 12px;
+      font-size: 1.5rem;
+    }
+
+    /* LEADERS SECTION */
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .leader-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      border-top: 4px solid var(--sua-green);
+    }
+
+    .leader-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background-color: #e5e7eb;
+    }
+
+    .leader-info {
+      padding: 18px;
+    }
+
+    .leader-info h4 {
+      color: var(--sua-green);
+      font-size: 1.2rem;
+    }
+
+    .leader-info p {
+      color: #ca8a04;
+      font-weight: bold;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* PICTURE GALLERY SECTION */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      background: rgba(11, 93, 42, 0.9);
+      color: white;
+      padding: 10px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* SUPPORT SECTION (WITH EMAIL) */
+    .support-box {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 35px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      border-left: 6px solid var(--sua-gold);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--sua-dark);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--sua-green);
+    }
+
+    #supportStatus {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      display: none;
+      font-weight: 600;
+    }
+
+    /* CONTACT & FOOTER */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      text-align: center;
+    }
+
+    .contact-card {
+      background: var(--bg-light);
+      padding: 25px;
+      border-radius: 8px;
+    }
+
+    .contact-card h4 {
+      color: var(--sua-green);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background-color: var(--sua-dark);
+      color: white;
+      text-align: center;
+      padding: 25px 20px;
+      margin-top: 40px;
+    }
+
+    /* RESPONSIVE MOBILE MENU */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: var(--sua-dark);
+        position: absolute;
+        top: 68px;
+        right: 0;
+        width: 100%;
+        padding: 20px;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      #home h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION MENU -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        SUASO
+        <span>Sokoine University of Agriculture</span>
+      </div>
+      <div class="menu-toggle" id="mobileMenu">&#9776;</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#leader">Leader</a></li>
+        <li><a href="#picture">Picture</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 1. HOME SECTION -->
+  <div id="home">
+    <h1>Karibu SUASO - Chuo Kikuu cha SUA</h1>
+    <p>Sokoine University of Agriculture Students' Organization (SUASO) — Sauti ya Wanafunzi, Uongozi Bora, na Maendeleo ya Kitaaluma Edward Moringe & Solomon Mahlangu Campus.</p>
+    <a href="#support" class="btn-primary">Pata Msaada (Student Support)</a>
+  </div>
+
+  <!-- 2. ABOUT SECTION -->
+  <section id="about">
+    <h2 class="section-title">Kuhusu SUASO (About Us)</h2>
+    <p class="section-subtitle">Serikali ya Wanafunzi wa Chuo Kikuu cha Sokoine cha Kilimo, Morogoro</p>
+    <div class="about-grid">
+      <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQ9F_gcG-jg9QrwsAnf30K4-lWF4FVGUCjWQg_1z_Scci9VB7lLuPDKxoCtI_KAiaJcRtPBgRm9Ie95MYU" alt="Lango Kuu la SUA Morogoro">
+      <div class="about-text">
+        <h3>Dira na Dhima ya SUASO</h3>
+        <p>SUASO ni chombo rasmi kinachowaunganisha na kuwawakilisha wanafunzi wote wa Chuo Kikuu cha Sokoine cha Kilimo (SUA) katika kampasi zote ikiwemo Main Campus (Edward Moringe), Solomon Mahlangu Campus (Mazimbu), na Mizengo Pinda Campus.</p>
+        <br>
+        <p><strong>Majukumu Makuu:</strong></p>
+        <ul style="margin-left: 20px; margin-top: 8px;">
+          <li>Kulinda haki na maslahi ya wanafunzi kitaaluma na kijamii.</li>
+          <li>Kuratibu mikopo (HESLB), malazi (Hostels), na huduma za afya chuoni.</li>
+          <li>Kuendeleza michezo, sanaa, na bunge la wanafunzi (USRC).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LEADER SECTION -->
+  <div class="bg-alt" id="leader">
+    <section class="bg-alt-inner">
+      <h2 class="section-title">Viongozi wa SUASO (Leaders)</h2>
+      <p class="section-subtitle">Safu ya Uongozi wa Serikali ya Wanafunzi SUA</p>
+      <div class="leaders-grid">
+        <div class="leader-card">
+          <img src="https://ui-avatars.com/api/?name=Rais+SUASO&background=0b5d2a&color=eab308&size=300" alt="Rais wa SUASO">
+          <div class="leader-info">
+            <h4>Mhe. Rais wa SUASO</h4>
+            <p>President - SUASO</p>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://ui-avatars.com/api/?name=Makamu+Rais&background=0b5d2a&color=eab308&size=300" alt="Makamu wa Rais">
+          <div class="leader-info">
+            <h4>Mhe. Makamu wa Rais</h4>
+            <p>Vice President - SUASO</p>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://ui-avatars.com/api/?name=Waziri+Mkuu&background=0b5d2a&color=eab308&size=300" alt="Waziri Mkuu">
+          <div class="leader-info">
+            <h4>Mhe. Waziri Mkuu</h4>
+            <p>Prime Minister - SUASO</p>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://ui-avatars.com/api/?name=Spika+Bunge&background=0b5d2a&color=eab308&size=300" alt="Spika wa Bunge">
+          <div class="leader-info">
+            <h4>Mhe. Spika wa USRC</h4>
+            <p>Speaker of Students' Parliament</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. PICTURE SECTION -->
+  <section id="picture">
+    <h2 class="section-title">Picha za SUA & Matukio (Pictures)</h2>
+    <p class="section-subtitle">Mandhari ya Chuo Kikuu cha Sokoine cha Kilimo (SUA) Morogoro</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQ9F_gcG-jg9QrwsAnf30K4-lWF4FVGUCjWQg_1z_Scci9VB7lLuPDKxoCtI_KAiaJcRtPBgRm9Ie95MYU" alt="Edward Moringe Main Gate SUA">
+        <div class="gallery-caption">Lango Kuu la SUA - Edward Moringe Campus</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQ9F_gcG-jg9QrwsAnf30K4-lWF4FVGUCjWQg_1z_Scci9VB7lLuPDKxoCtI_KAiaJcRtPBgRm9Ie95MYU" style="object-position: left center;" alt="Mazingira ya Chuo SUA">
+        <div class="gallery-caption">Mazingira ya Kijani - SUA Morogoro</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQ9F_gcG-jg9QrwsAnf30K4-lWF4FVGUCjWQg_1z_Scci9VB7lLuPDKxoCtI_KAiaJcRtPBgRm9Ie95MYU" style="object-position: right center;" alt="Barabara ya Kuingia SUA">
+        <div class="gallery-caption">Barabara Kuu ya Kampasi - SUA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SUPPORT SECTION (YENYE SEHEMU YA EMAIL) -->
+  <div class="bg-alt" id="support">
+    <section class="bg-alt-inner">
+      <h2 class="section-title">Dawati la Msaada (SUASO Support)</h2>
+      <p class="section-subtitle">Tuma changamoto yako ya kitaaluma, mkopo (HESLB), au malazi kupitia Email</p>
+      
+      <div class="support-box">
+        <form id="supportForm">
+          <div class="form-group">
+            <label for="studentName">Jina Kamili (Full Name):</label>
+            <input type="text" id="studentName" placeholder="Mfano: Juma Mwinyi" required>
+          </div>
+
+          <div class="form-group">
+            <label for="regNo">Namba ya Usajili (Registration Number):</label>
+            <input type="text" id="regNo" placeholder="Mfano: BSC/AGR/2026/0012" required>
+          </div>
+
+          <!-- SEHEMU YA EMAIL ULIYOOMBA -->
+          <div class="form-group">
+            <label for="studentEmail">Barua Pepe Yako (Your Email Address):</label>
+            <input type="email" id="studentEmail" placeholder="mfano: juma@students.sua.ac.tz" required>
+          </div>
+
+          <div class="form-group">
+            <label for="issueType">Aina ya Msaada (Category):</label>
+            <select id="issueType">
+              <option value="Mikopo (HESLB)">Masuala ya Mikopo (HESLB)</option>
+              <option value="Taaluma (Academics)">Masuala ya Taaluma / Matokeo</option>
+              <option value="Malazi (Hostels)">Malazi na Hosteli</option>
+              <option value="Mengineyo">Mengineyo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Maelezo ya Tatizo Lako:</label>
+            <textarea id="message" rows="4" placeholder="Andika maelezo mafupi hapa..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Tuma Ombi la Msaada Kupitia Email</button>
+          <div id="supportStatus"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. CONTACT SECTION -->
+  <section id="contact">
+    <h2 class="section-title">Wasiliana Nasi (Contact)</h2>
+    <p class="section-subtitle">Ofisi za SUASO - Sokoine University of Agriculture</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h4>Mahali (Location)</h4>
+        <p>Edward Moringe Campus,<br>P.O. Box 3000, Chuo Kikuu, Morogoro</p>
+      </div>
+      <div class="contact-card">
+        <h4>Barua Pepe (Official Email)</h4>
+        <p>suaso@sua.ac.tz<br>support@suaso.sua.ac.tz</p>
+      </div>
+      <div class="contact-card">
+        <h4>Simu (Phone)</h4>
+        <p>+255 23 264 0013<br>Jumatatu - Ijumaa (8:00 AM - 4:00 PM)</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 SUASO - Sokoine University of Agriculture Students' Organization. Haki zote zimehifadhiwa.</p>
+  </footer>
+
+  <!-- JAVASCRIPT KWA AJILI YA MENU, SMOOTH SCROLL NA SUPPORT EMAIL -->
+  <script>
+    // 1. Kufungua na kufunga menyu kwenye simu (Mobile Toggle)
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenu.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Funga menyu ya simu link ikibofywa
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // 2. Kushughulikia fomu ya Support na Email
+    const supportForm = document.getElementById('supportForm');
+    const supportStatus = document.getElementById('supportStatus');
+
+    supportForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('studentName').value.trim();
+      const regNo = document.getElementById('regNo').value.trim();
+      const email = document.getElementById('studentEmail').value.trim();
+      const issue = document.getElementById('issueType').value;
+      const msg = document.getElementById('message').value.trim();
+
+      // Uhakiki wa Email
+      if (!email.includes('@') || !email.includes('.')) {
+        supportStatus.style.display = 'block';
+        supportStatus.style.backgroundColor = '#fee2e2';
+        supportStatus.style.color = '#991b1b';
+        supportStatus.textContent = 'Tafadhali weka anwani sahihi ya Email.';
+        return;
+      }
+
+      // Onyesha ujumbe wa mafanikio
+      supportStatus.style.display = 'block';
+      supportStatus.style.backgroundColor = '#dcfce7';
+      supportStatus.style.color = '#166534';
+      supportStatus.innerHTML = `Asante <strong>${name}</strong> (${regNo}). Ombi lako kuhusu <strong>${issue}</strong> limepokelewa na majibu yatatumwa kwenye email yako: <u>${email}</u>.`;
+
+      // Fungua programu ya email (mailto) ili kutuma moja kwa moja kwenda suaso@sua.ac.tz
+      const subject = encodeURIComponent(`SUASO Support: ${issue} - ${regNo}`);
+      const body = encodeURIComponent(`Jina: ${name}\nReg No: ${regNo}\nEmail: ${email}\n\nUjumbe:\n${msg}`);
+      window.location.href = `mailto:suaso@sua.ac.tz?subject=${subject}&body=${body}`;
+
+      supportForm.reset();
+    });
+  </script>
+</body>
+</html>
